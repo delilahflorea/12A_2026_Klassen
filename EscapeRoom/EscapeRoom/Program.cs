@@ -8,10 +8,10 @@ Console.WriteLine("Escape Room");
 int ct = 0;
 int antw = 0;
 bool[] geloest = new bool[28];
-while (ct<8)
+while (ct < 8)
 {
     Console.WriteLine("Klassennummereingabe (0-27):");
-    antw=Int32.Parse(Console.ReadLine());
+    antw = Int32.Parse(Console.ReadLine());
     if (antw >= 0 && antw < 28 && geloest[antw])
     {
         Console.WriteLine("Dieses Rätsel wurde bereits gelöst!");
@@ -24,7 +24,7 @@ while (ct<8)
             Beispiel b = new Beispiel();
             b.BeispielMethode2();
             ct++;
-           // geloest[0] = true;
+            // geloest[0] = true;
             break;
         case 1:
             //1
@@ -61,6 +61,13 @@ while (ct<8)
             break;
         case 12:
             //12
+            {
+                Muste_l2_12 muste12 = new Muste_l2_12();
+                muste12.KodeSuche();
+                muste12.Belohnung();
+                ct++;
+                geloest[12] = true;
+            }
             break;
         case 13:
             //13
@@ -110,9 +117,10 @@ while (ct<8)
         default:
             Console.WriteLine("Diese Klasse existiert nicht!");
             break;
-        }
     }
+}
 ct = 0;
+geloest = new bool[28]; // alle Rätsel für Level 2 wieder freigeben
 Console.WriteLine("Glückwunsch!!!");
 Console.WriteLine("Ihr habt den Escape Room Level 1 geschafft!\n\nEs folgt Level 2...");
 while (ct < 8)
@@ -169,6 +177,14 @@ while (ct < 8)
             break;
         case 12:
             //12
+            {
+                Muste_l2_12_2 original12 = new Muste_l2_12_2();         // Konstruktor (ruft Muste_l2_12() auf)
+                Muste_l2_12_2 muste12 = new Muste_l2_12_2(original12);  // kopierungskonstruktor basis + abgeleitet
+                muste12.Level1();
+                muste12.Level2();
+                ct++;
+                geloest[12] = true;
+            }
             break;
         case 13:
             //13
